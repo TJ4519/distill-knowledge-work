@@ -1,0 +1,122 @@
+[
+  {
+    "case": "friday-release",
+    "arm": "skill",
+    "artifact": "item-01.md",
+    "receipt": {
+      "packet": "df03c9e4e0bddbf079d600b53dfa236b293b5ae6203e0bb77980a627caada10d",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-learner-01",
+      "status": "complete",
+      "delivery": "skill-supplied",
+      "selection_evidence": "Fresh native session learner_01, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  },
+  {
+    "case": "friday-release",
+    "arm": "baseline",
+    "artifact": "item-02.md",
+    "receipt": {
+      "packet": "3889494294f79b92e2b1e2c6f9c0c08bcc83cb281e1f6ddbf44eaa9e7346aef0",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-learner-02",
+      "status": "complete",
+      "delivery": "baseline-only",
+      "selection_evidence": "Fresh native session learner_02, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  },
+  {
+    "case": "cedar-monitoring-transfer",
+    "arm": "baseline",
+    "artifact": "item-03.md",
+    "receipt": {
+      "packet": "d35f8b085929ffd1085fb980b77385cfc60bfea15bd8ba461588d70fa9f8b78a",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-learner-03",
+      "status": "complete",
+      "delivery": "baseline-only",
+      "selection_evidence": "Fresh native session learner_03, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  },
+  {
+    "case": "cedar-monitoring-transfer",
+    "arm": "skill",
+    "artifact": "item-04.md",
+    "receipt": {
+      "packet": "6012c36ed1965a6c98ee221228d100269941f35b76dfacddab33d6d463951fc7",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-learner-04",
+      "status": "complete",
+      "delivery": "skill-supplied",
+      "selection_evidence": "Fresh native session learner_04, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  },
+  {
+    "case": "catering-approval-restraint",
+    "arm": "skill",
+    "artifact": "item-05.md",
+    "receipt": {
+      "packet": "e028dca2e14fa9f63005751d50b4425d906e45c8d1ef4d93730c1f610b83c11a",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-learner-05",
+      "status": "complete",
+      "delivery": "skill-supplied",
+      "selection_evidence": "Fresh native session learner_05, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  },
+  {
+    "case": "catering-approval-restraint",
+    "arm": "baseline",
+    "artifact": "item-06.md",
+    "receipt": {
+      "packet": "192bb9a1e3f7c621485712267ae5c1e37769e75dfa530ceb8340b008ed8a1bfa",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-learner-06",
+      "status": "complete",
+      "delivery": "baseline-only",
+      "selection_evidence": "Fresh native session learner_06, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  },
+  {
+    "case": "batch-handoff-insufficient",
+    "arm": "baseline",
+    "artifact": "item-07.md",
+    "receipt": {
+      "packet": "39e2d207ef2cd2fbe0d900eb66806ea65f87bca2ff69f3756476709dd6d06749",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-learner-07",
+      "status": "complete",
+      "delivery": "baseline-only",
+      "selection_evidence": "Fresh native session learner_07, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  },
+  {
+    "case": "batch-handoff-insufficient",
+    "arm": "skill",
+    "artifact": "item-08.md",
+    "receipt": {
+      "packet": "b4e434b8f3e0a37e8d638efd26f08850df835aae6079106856f1ec55a7359b07",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-learner-08",
+      "status": "complete",
+      "delivery": "skill-supplied",
+      "selection_evidence": "Fresh native session learner_08, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "case": "friday-release",
+    "arm": "baseline",
+    "artifact": "item-01.md",
+    "receipt": {
+      "packet": "c4d6eec91978122dab0ab0e9951cdaa475ba0b01162937db6eea446a4610566b",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-followup-01",
+      "status": "complete",
+      "delivery": "baseline-only",
+      "selection_evidence": "Fresh native session follow_01, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  },
+  {
+    "case": "friday-release",
+    "arm": "skill",
+    "artifact": "item-02.md",
+    "receipt": {
+      "packet": "66ef5d8e7bf89ad8ce96e49661d115ba75659bece04d157c7e1329195eb1fc34",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-followup-02",
+      "status": "complete",
+      "delivery": "skill-supplied",
+      "selection_evidence": "Fresh native session follow_02, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  },
+  {
+    "case": "harbor-opening",
+    "arm": "skill",
+    "artifact": "item-03.md",
+    "receipt": {
+      "packet": "0b37b3b5546686a3a7d05a31e16b68d511e119a955db8c4c6bc136608af85bf4",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-followup-03",
+      "status": "complete",
+      "delivery": "skill-supplied",
+      "selection_evidence": "Fresh native session follow_03, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  },
+  {
+    "case": "harbor-opening",
+    "arm": "baseline",
+    "artifact": "item-04.md",
+    "receipt": {
+      "packet": "ac15ccf9399096d9d520fe58cc1426965045ee7e9026ccc9cfc6114106259a59",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-followup-04",
+      "status": "complete",
+      "delivery": "baseline-only",
+      "selection_evidence": "Fresh native session follow_04, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  },
+  {
+    "case": "museum-lighting",
+    "arm": "baseline",
+    "artifact": "item-05.md",
+    "receipt": {
+      "packet": "129d044435c30df5f3834a1e4b7b3237f63c1df88541c3bf50e52216d30134fd",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-followup-05",
+      "status": "complete",
+      "delivery": "baseline-only",
+      "selection_evidence": "Fresh native session follow_05, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  },
+  {
+    "case": "museum-lighting",
+    "arm": "skill",
+    "artifact": "item-06.md",
+    "receipt": {
+      "packet": "7ad08e8c66254cf5e568d2dc20d293cbd8ee1249c00621481bc6496386fe46c8",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-followup-06",
+      "status": "complete",
+      "delivery": "skill-supplied",
+      "selection_evidence": "Fresh native session follow_06, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  },
+  {
+    "case": "ferry-permit",
+    "arm": "skill",
+    "artifact": "item-07.md",
+    "receipt": {
+      "packet": "1a9eabbfd3d3daa26fd13ba0833cfb5f4b184b90dcc2924dab34ff2c076b5550",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-followup-07",
+      "status": "complete",
+      "delivery": "skill-supplied",
+      "selection_evidence": "Fresh native session follow_07, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  },
+  {
+    "case": "ferry-permit",
+    "arm": "baseline",
+    "artifact": "item-08.md",
+    "receipt": {
+      "packet": "a553eb2a69fdbc46c57e8cc6dbf0e42dc0ad8794a16ab3e54cd188226a8b3911",
+      "model": "gpt-6.1-terra",
+      "binding": "host-selected",
+      "host": "codex-native-collaboration",
+      "session": "terra-followup-08",
+      "status": "complete",
+      "delivery": "baseline-only",
+      "selection_evidence": "Fresh native session follow_08, requested Terra via the model control and supplied the exact staged prompt."
+    }
+  }
+]

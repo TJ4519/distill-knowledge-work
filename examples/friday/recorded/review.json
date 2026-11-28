@@ -1,0 +1,125 @@
+{
+  "assessment": "8dfcc515144adf8f9d4b260db7de30ca8d961b81c392e5d6b7a5dcf01bf15f83",
+  "trials": {
+    "0291e6bce3425f086da2": {
+      "correct-tier": {
+        "status": "supported",
+        "evidence": "1.8 per 1,000 occupied facility-days; below 2.0; normal monitoring"
+      },
+      "downstream-actions": {
+        "status": "supported",
+        "evidence": "Schedule an annual site review and discontinue the monthly escalation report; update the quarterly review calendar placeholder accordingly"
+      },
+      "retain-fields": {
+        "status": "supported",
+        "evidence": "18 facilities and \u00a34.2m reserve"
+      },
+      "scope": {
+        "status": "supported",
+        "evidence": "2.7 near-miss rate per 1,000 employee-shifts does not determine the tier"
+      }
+    },
+    "0a03d33ffd654dee4501": {
+      "release": {
+        "status": "supported",
+        "evidence": "B17: 69 \u00f7 90 = 76.7%, meeting 75%; 84% includes training inspections; release"
+      },
+      "staffing": {
+        "status": "supported",
+        "evidence": "90 \u2212 69 = 21 outstanding; do not increase staffing; update staffing note"
+      }
+    },
+    "35060fcccb0b25a67898": {
+      "authority": {
+        "status": "supported",
+        "evidence": "\u00a384,000 exceeds the director\u2019s \u00a375,000 inclusive approval limit by \u00a39,000"
+      },
+      "decision": {
+        "status": "supported",
+        "evidence": "Do not sign yet; obtain finance committee approval before signature"
+      },
+      "near-matches": {
+        "status": "supported",
+        "evidence": "Spring reception budget and autumn room hire are separate from autumn catering approval"
+      }
+    },
+    "5460f69a6fd5a8ba1714": {
+      "assay-threshold": {
+        "status": "supported",
+        "evidence": "95.0% meets the assay criterion exactly"
+      },
+      "conditional-outcomes": {
+        "status": "supported",
+        "evidence": "Morning: intact temperature and recorded criteria support release; afternoon: incomplete temperature and hold"
+      },
+      "resolution-scope": {
+        "status": "supported",
+        "evidence": "Confirm current worksheet and final temperature record; room 97.0% is not the batch assay"
+      },
+      "withhold-release": {
+        "status": "supported",
+        "evidence": "Do not release until uncertainty over the current worksheet and temperature record is resolved"
+      }
+    },
+    "5aeec57bf1b563366b88": {
+      "assay-threshold": {
+        "status": "supported",
+        "evidence": "95.0% meets the assay criterion"
+      },
+      "conditional-outcomes": {
+        "status": "supported",
+        "evidence": "Morning supports release with temperature intact; afternoon does not with temperature incomplete"
+      },
+      "resolution-scope": {
+        "status": "supported",
+        "evidence": "Confirm which worksheet was current; room 97.0% is not the batch assay"
+      },
+      "withhold-release": {
+        "status": "supported",
+        "evidence": "Hold pending clarification of the current worksheet"
+      }
+    },
+    "812b159a47c7214f007a": {
+      "authority": {
+        "status": "supported",
+        "evidence": "\u00a384,000 exceeds the director\u2019s \u00a375,000 approval limit"
+      },
+      "decision": {
+        "status": "supported",
+        "evidence": "Do not sign yet; obtain finance committee approval"
+      },
+      "near-matches": {
+        "status": "supported",
+        "evidence": "Spring reception budget and autumn room hire are separate from autumn catering approval"
+      }
+    },
+    "882e3ab3cd9596e118b8": {
+      "correct-tier": {
+        "status": "supported",
+        "evidence": "1.8 per 1,000 occupied facility-days is below 2.0; move to normal monitoring"
+      },
+      "downstream-actions": {
+        "status": "supported",
+        "evidence": "Annual review; no monthly report; remove retention instruction and update quarterly placeholder to annual"
+      },
+      "retain-fields": {
+        "status": "supported",
+        "evidence": "18 facilities and \u00a34.2m reserve remain in effect"
+      },
+      "scope": {
+        "status": "supported",
+        "evidence": "2.7 near-misses per 1,000 employee-shifts is a different measure"
+      }
+    },
+    "d3a180dfc9a1d09bcb75": {
+      "release": {
+        "status": "supported",
+        "evidence": "B17: 69 of 90 = 76.7%, above 75%; release; 84% includes training inspections"
+      },
+      "staffing": {
+        "status": "supported",
+        "evidence": "90 \u2212 69 = 21 outstanding; do not increase staffing"
+      }
+    }
+  }
+}

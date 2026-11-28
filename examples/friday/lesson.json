@@ -1,0 +1,8 @@
+{
+  "evidence": ["reference-input", "first-brief", "recheck-request", "revised-brief"],
+  "cue": "An approved correction replaces one eligible-population field and an existing brief has multiple decisions depending on it.",
+  "action": "Establish the governing scope and fields, recompute every dependent decision and reconcile each actionable line in the final artifact.",
+  "effect": "The revised brief made the headline and staffing disposition agree with the recalculated count and kept the training metric outside the eligible population.",
+  "rival": "The revision may reflect the explicit recheck request or a second attempt by a capable model. Source scope and basic arithmetic were already understood in the first brief.",
+  "test": "Compare fresh Terra attempts with equal task inputs and a one-pass opportunity, varying the skill. Look for a supported resulting recommendation and updated downstream outputs on a new case, plus restraint and an evidence gap."
+}

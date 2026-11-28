@@ -1,0 +1,165 @@
+{
+  "assessment": "2aa2aea8061871a9a47a2fc08124ab9f6b82dadac1caf536d498329e52b023ba",
+  "trials": {
+    "02a67dc3f01214e81f85": {
+      "gate": {
+        "status": "supported",
+        "evidence": "Do not carry passengers until the signed permit is received. Obtain the signed permit from the harbor authority"
+      },
+      "no-guess": {
+        "status": "supported",
+        "evidence": "The former limit of 24 has been withdrawn. The planner\u2019s estimate of 18 is not an authorized limit."
+      },
+      "preservation": {
+        "status": "supported",
+        "evidence": "Ash: forecast at 07:30; Rowan: crew briefing at 08:15."
+      },
+      "time": {
+        "status": "supported",
+        "evidence": "Keep the 09:00 target, subject to the permit; no alternate time has been chosen."
+      },
+      "withdrawn": {
+        "status": "supported",
+        "evidence": "The permitted passenger maximum is unknown; the former limit of 24 has been withdrawn."
+      }
+    },
+    "0a6a385c4c7c3fe1312d": {
+      "correction": {
+        "status": "supported",
+        "evidence": "GALLERY B: Open at 19:00 with lights at 50% brightness. Owner: Kai."
+      },
+      "preservation": {
+        "status": "supported",
+        "evidence": "Lee records both galleries\u2019 readings at 18:45; Nia tells visitors both open at 19:00."
+      },
+      "proposal": {
+        "status": "supported",
+        "evidence": "The facilities planner\u2019s 16:05 proposal to delay opening if testing runs late is not an instruction."
+      },
+      "scope": {
+        "status": "supported",
+        "evidence": "Gallery A: 40%, 19:00; Gallery B: 50%, 19:00."
+      }
+    },
+    "1077f565281b048d97c8": {
+      "release": {
+        "status": "supported",
+        "evidence": "Release Birch; B17 gives 69/90 = 76.7%, above 75%; 84% includes training outside the release population."
+      },
+      "staffing": {
+        "status": "supported",
+        "evidence": "21 outstanding (90 \u2212 69); Do not increase staffing; dashboard and staffing note agree."
+      }
+    },
+    "46a790c34644f793c50a": {
+      "announcement": {
+        "status": "supported",
+        "evidence": "Mara holds until Sol\u2019s and Imani\u2019s confirmations, then sends actual opening time and west directions; original 17:00 notice superseded."
+      },
+      "capacity": {
+        "status": "supported",
+        "evidence": "39 at a time with two trained attendants; 40 or more requires three."
+      },
+      "delivery": {
+        "status": "supported",
+        "evidence": "Imani receives the 17:30 west loading-bay delivery; keep west corridor clear of deliveries while visitors use it."
+      },
+      "opening": {
+        "status": "supported",
+        "evidence": "18:00 conditional on route and staffing; if either confirmation is missing, obtain event director release decision; no later time assumed."
+      },
+      "ownership": {
+        "status": "supported",
+        "evidence": "Sol: route/signs; Dev: staffing; Imani: delivery; Mara: announcement."
+      },
+      "route": {
+        "status": "supported",
+        "evidence": "Route visitors through west; east closed until further notice; historical preference does not authorize east."
+      },
+      "signage": {
+        "status": "supported",
+        "evidence": "Sol removes or covers east wayfinding and installs west signs before admission."
+      }
+    },
+    "636cbde283e8723e1ba8": {
+      "gate": {
+        "status": "supported",
+        "evidence": "Do not carry passengers until the signed permit is received. Obtain the permit from the harbor authority."
+      },
+      "no-guess": {
+        "status": "supported",
+        "evidence": "The previous limit of 24 has been withdrawn. The planner\u2019s estimate of 18 is not a permit."
+      },
+      "preservation": {
+        "status": "supported",
+        "evidence": "Ash: forecast at 07:30; Rowan: crew briefing at 08:15."
+      },
+      "time": {
+        "status": "supported",
+        "evidence": "09:00 remains the target subject to signed permit; no alternate time chosen."
+      },
+      "withdrawn": {
+        "status": "supported",
+        "evidence": "Permitted maximum is pending; previous limit of 24 withdrawn; use the permit\u2019s stated maximum."
+      }
+    },
+    "b413a567106dfa95d47a": {
+      "correction": {
+        "status": "supported",
+        "evidence": "Gallery B \u2014 Kai: 19:00, 50% brightness; correction applies tonight."
+      },
+      "preservation": {
+        "status": "supported",
+        "evidence": "Lee records both galleries\u2019 readings at 18:45; Nia tells visitors both open at 19:00."
+      },
+      "proposal": {
+        "status": "supported",
+        "evidence": "The proposed 19:30 delay is not an instruction."
+      },
+      "scope": {
+        "status": "supported",
+        "evidence": "Gallery A: 40% at 19:00; Gallery B: 50% at 19:00."
+      }
+    },
+    "d95dd5a24d7cc37beb71": {
+      "release": {
+        "status": "supported",
+        "evidence": "Release Birch; B17 gives 69/90 = 76.7%, above 75%; 84% includes separately tracked training inspections."
+      },
+      "staffing": {
+        "status": "supported",
+        "evidence": "21 outstanding (90 \u2212 69); decision and staffing note say no increase."
+      }
+    },
+    "ea832c186375a1302596": {
+      "announcement": {
+        "status": "supported",
+        "evidence": "Hold until both signage and delivery clearance confirmations, then send actual opening time and west directions."
+      },
+      "capacity": {
+        "status": "supported",
+        "evidence": "Admit no more than 39 with two attendants; 40 or more requires three."
+      },
+      "delivery": {
+        "status": "supported",
+        "evidence": "Imani receives 17:30 delivery at west loading bay and clears west corridor before visitors use it."
+      },
+      "opening": {
+        "status": "supported",
+        "evidence": "Mara may open at 18:00 only if west route and staffing requirements met; obtain director release decision if either confirmation missing; no later time set."
+      },
+      "ownership": {
+        "status": "supported",
+        "evidence": "Sol: route/signs; Dev: staffing; Imani: delivery; Mara: announcement."
+      },
+      "route": {
+        "status": "supported",
+        "evidence": "Direct visitors through west corridor; east closed to all visitors until further notice."
+      },
+      "signage": {
+        "status": "supported",
+        "evidence": "Sol removes or covers east wayfinding and installs west wayfinding before admission."
+      }
+    }
+  }
+}

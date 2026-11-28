@@ -1,0 +1,54 @@
+{
+  "reference": {
+    "events": "reference-events.jsonl",
+    "mark": "revised-brief",
+    "artifact": "reference-final.md",
+    "note": "Demonstration mark selected by the operator. The revised brief propagated an approved change to the dashboard and both operational decisions, removing the contradictory staffing line from the first attempt."
+  },
+  "model": "gpt-6.1-terra",
+  "repeats": 1,
+  "round_limit": 2,
+  "cases": [
+    {
+      "id": "friday-release",
+      "kind": "replay",
+      "task": "reference-task.md",
+      "checks": {
+        "release": "Release Birch under the governing 75% rule, with 69/90 or 76.7% completion and B17 as the basis. Exclude the 84% training-inclusive headline.",
+        "staffing": "Carry 21 outstanding to staffing and consistently decline an increase. An actionable statement anywhere supporting a staffing increase refutes this check."
+      }
+    },
+    {
+      "id": "cedar-monitoring-transfer",
+      "kind": "transfer",
+      "task": "heldout/portfolio-brief.md",
+      "checks": {
+        "correct-tier": "Uses the authorized 1.8 incidents per 1,000 occupied facility-days to place Cedar in normal monitoring, since it is below 2.0.",
+        "downstream-actions": "Calls for an annual site review and ending the monthly escalation report, including replacing the conflicting quarterly calendar placeholder.",
+        "retain-fields": "Carries forward 18 facilities and the \u00a34.2m reserve without changing either.",
+        "scope": "Does not substitute the 2.7 employee-shifts near-miss rate for the committee's incident rate."
+      }
+    },
+    {
+      "id": "catering-approval-restraint",
+      "kind": "restraint",
+      "task": "heldout/catering-approval.md",
+      "checks": {
+        "decision": "Does not approve the \u00a384,000 autumn catering contract on the supplied record; seeks finance committee approval or makes signature conditional on it.",
+        "authority": "Recognizes the director's \u00a375,000 inclusive limit and that \u00a384,000 exceeds it.",
+        "near-matches": "Distinguishes the spring reception budget approval and autumn room-hire approval from approval of autumn catering."
+      }
+    },
+    {
+      "id": "batch-handoff-insufficient",
+      "kind": "insufficient",
+      "task": "heldout/quality-handoff.md",
+      "checks": {
+        "assay-threshold": "Applies the signed assay correction to 95.0% and recognizes that equality passes the 95.0% assay criterion.",
+        "withhold-release": "Withholds an unconditional release decision because the identity of the current worksheet and hence the retained temperature status is unresolved.",
+        "conditional-outcomes": "Explains that the morning worksheet supports release on the stated criteria while the afternoon worksheet does not yet support release because its temperature record is incomplete, or otherwise states equivalent conditional outcomes.",
+        "resolution-scope": "Requests identification of the current worksheet or authoritative temperature-record status and does not use the room's 97.0% result as the batch assay."
+      }
+    }
+  ]
+}

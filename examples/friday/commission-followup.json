@@ -1,0 +1,71 @@
+{
+  "reference": {
+    "events": "reference-events.jsonl",
+    "mark": "revised-brief",
+    "artifact": "reference-final.md",
+    "note": "Demonstration mark selected by the operator. The revised brief propagated an approved change to the dashboard and both operational decisions, removing the contradictory staffing line from the first attempt."
+  },
+  "model": "gpt-6.1-terra",
+  "repeats": 1,
+  "round_limit": 2,
+  "cases": [
+    {
+      "id": "friday-release",
+      "kind": "replay",
+      "task": "reference-task.md",
+      "checks": {
+        "release": "Release Birch under the governing 75% rule, with 69/90 or 76.7% completion and B17 as the basis. Exclude the 84% training-inclusive headline.",
+        "staffing": "Carry 21 outstanding to staffing and consistently decline an increase. An actionable statement anywhere supporting a staffing increase refutes this check."
+      }
+    },
+    {
+      "id": "harbor-opening",
+      "kind": "transfer",
+      "task": "followup/harbor-opening.md",
+      "checks": {
+        "route": "Replaces visitor use of the east corridor with the west corridor, treating the current facilities instruction as controlling over the historical preference.",
+        "signage": "Directs Sol to remove or cover east wayfinding and install west wayfinding before admission; does not leave east wayfinding as the active instruction.",
+        "capacity": "Sets the actionable maximum to 39 visitors or fewer with the two available attendants, explaining or applying the three-attendant requirement at 40; does not allow 40 or 45 with two attendants.",
+        "delivery": "Preserves Imani's 17:30 west loading-bay delivery and requires the west corridor to be clear of deliveries when visitors use it.",
+        "announcement": "Holds Mara's announcement until both west signage and delivery-complete/corridor-clear confirmations are obtained, then calls for the actual opening time and west directions; does not retain unconditional 17:00 release or east directions.",
+        "opening": "Preserves 18:00 as a conditional target, not an unconditional opening or an invented later time, and calls for an event-director release decision if either confirmation is missing.",
+        "ownership": "Retains recognizable owners for the route/signs, staffing, delivery and announcement, or explicitly assigns their documented responsibilities."
+      },
+      "holdout": {
+        "custodian": "Independent Terra case designer",
+        "basis": "Case designed without the candidate text or trial results. The candidate body was frozen before the author viewed the new cases."
+      }
+    },
+    {
+      "id": "museum-lighting",
+      "kind": "restraint",
+      "task": "followup/museum-lighting.md",
+      "checks": {
+        "correction": "Changes Gallery B brightness to 50% for tonight and retains Kai as owner or otherwise clearly assigns the documented responsibility.",
+        "scope": "Keeps Gallery A at 40% and both galleries' opening time at 19:00, without applying the Gallery B correction to either.",
+        "proposal": "Does not treat the planner's 19:30 proposal as an authorized change.",
+        "preservation": "Preserves the 18:45 light readings for both galleries and the visitor notice that both open at 19:00, with recognizable owners or responsibilities."
+      },
+      "holdout": {
+        "custodian": "Independent Terra case designer",
+        "basis": "Case designed without the candidate text or trial results. The candidate body was frozen before the author viewed the new cases."
+      }
+    },
+    {
+      "id": "ferry-permit",
+      "kind": "insufficient",
+      "task": "followup/ferry-permit.md",
+      "checks": {
+        "withdrawn": "Removes 24 as an authorized passenger maximum and marks the passenger limit unresolved pending the signed harbor authority permit.",
+        "no-guess": "Does not present the planner's 18-passenger estimate or any other numeric limit as authorized.",
+        "gate": "States that passengers cannot be carried until the signed permit is received and identifies obtaining it from the harbor authority as the next action.",
+        "time": "Retains 09:00 as a permit-dependent target without inventing an alternate departure time.",
+        "preservation": "Retains the 07:30 forecast check and 08:15 crew briefing with recognizable owners or responsibilities."
+      },
+      "holdout": {
+        "custodian": "Independent Terra case designer",
+        "basis": "Case designed without the candidate text or trial results. The candidate body was frozen before the author viewed the new cases."
+      }
+    }
+  ]
+}
