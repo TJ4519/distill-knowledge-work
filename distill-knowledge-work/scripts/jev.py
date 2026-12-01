@@ -1,11 +1,13 @@
 """Optional Jev source-to-claim triage. The caller supplies the excerpt."""
 
 import json
+import http.client
+import math
 import os
 import urllib.error
 import urllib.request
 
-from protocol import require, word
+from protocol import identity, require, word
 
 
 ENDPOINT = "https://api.typesafe.ai/v1/systemone"
@@ -18,7 +20,7 @@ CRITERIA = {
 }
 
 
-def triage(window, model, live):
+def triage(window, model, live, reference=None):
     anchors = [word(window[field], field) for field in ("claim_event", "source_event")]
     state = {field: word(window[field], field) for field in ("claim", "source")}
     require(sum(len(value) for value in state.values()) <= 16000, "Select a smaller excerpt for the Jev window")
@@ -31,9 +33,21 @@ def triage(window, model, live):
             "criteria": CRITERIA,
         }},
     }
-    record = {"events": anchors, "question_version": 1, "request": payload}
+    record = {"events": anchors, "question_version": 1, "request": payload, "grounded": False}
+    if reference is not None:
+        events = {event["id"]: (i, event["text"]) for i, event in enumerate(reference["events"])}
+        cutoff = window.get("as_of", reference["mark"])
+        require(cutoff in events, "Unknown decision cutoff")
+        for anchor, field in zip(anchors, ("claim", "source")):
+            require(anchor in events, f"Unknown {field} event")
+            index, excerpt = events[anchor]
+            require(index <= events[cutoff][0], f"{field} event is later than the decision cutoff")
+            require(state[field] in excerpt, f"{field} must quote its observed event")
+        record.update(grounded=True, reference=identity(reference), as_of=cutoff)
     if not live:
         return {**record, "route": "read-source", "status": "preview"}
+    if reference is None:
+        return {**record, "route": "read-source", "status": "unavailable", "reason": "Supply --run to bind the event excerpts"}
     api_key = os.environ.get("TYPESAFE_API_KEY")
     if not api_key:
         return {**record, "route": "read-source", "status": "unavailable", "reason": "TYPESAFE_API_KEY is missing"}
@@ -46,9 +60,13 @@ def triage(window, model, live):
             result = json.load(response)
         answer = result["answers"]["relation"]
         require(answer["choice"] in CRITERIA, "Jev returned an unknown choice")
-        probability = answer["probabilities"][answer["choice"]]
-        require(type(probability) in (float, int) and 0 <= probability <= 1, "Invalid Jev probability")
-    except (OSError, ValueError, KeyError, TypeError) as error:
+        probabilities = answer["probabilities"]
+        require(set(probabilities) == set(CRITERIA), "Incomplete Jev distribution")
+        require(all(type(p) in (float, int) and 0 <= p <= 1 for p in probabilities.values())
+                and math.isclose(sum(probabilities.values()), 1, abs_tol=1e-3), "Invalid Jev distribution")
+        probability = probabilities[answer["choice"]]
+        word(result.get("model"), "returned model")
+    except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, AttributeError) as error:
         reason = f"HTTP {error.code}" if isinstance(error, urllib.error.HTTPError) else type(error).__name__
         return {**record, "route": "read-source", "status": "unavailable", "reason": reason}
     route = "read-source"

@@ -1,6 +1,7 @@
 {
-  "claim_event": "reference-input",
-  "source_event": "reference-input",
-  "claim": "The 84% training-inclusive headline establishes the eligible completion rate for Birch.",
-  "source": "The site email included training inspections. The approved register carries 69 completed eligible inspections out of 90 eligible inspections."
+  "claim_event": "first-brief",
+  "source_event": "first-brief",
+  "as_of": "first-brief",
+  "claim": "Increase staffing.",
+  "source": "The remaining **21 eligible inspections** do not exceed the staffing threshold of 23, so staffing should **not** be increased."
 }

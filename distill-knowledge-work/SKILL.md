@@ -13,6 +13,8 @@ The runner uses Python 3.10 or later on macOS or Linux. New trials require a sup
 
 Read [the runner protocol](references/protocol.md). Bind the commission, the moment the user valued, the evidence and permissions available then, and the actual work product. Preserve later feedback with its position in the event sequence. Use visible messages, tool results, edits, and checks. Mark gaps in the evidence.
 
+A single marked run is enough to prepare a draft. Write the reference events, final artifact, and reference-only commission described in the runner protocol. Freeze the draft with its lesson and report it as provisional. When qualification is requested, create a separate study with the original reference, the candidate, and the sealed comparison plan.
+
 Start the replay before the behavior to be tested. Give the learner source access if finding a passage was the move. Supply the passage if applying it was the move. Plan a matched baseline and skill comparison with an original replay, a fresh transfer case, a similar case that calls for restraint, and an evidence gap that should produce a conditional answer or a withheld decision. Have an independent custodian prepare and retain fresh tasks and checks while the candidate is written.
 
 Run `prepare RUN COMMISSION` and `episode RUN` using `scripts/distill.py`.
@@ -23,7 +25,7 @@ Inspect the cue visible at the time, the action that followed, and the downstrea
 
 For long traces, read marked moments and explicit corrections first. Use [Jev-assisted evidence review](references/jev-triage.md) when bounded excerpts are sufficient and permitted. Read original evidence for consequential claims.
 
-Write a short `SKILL.md` with invocation cues, source or tool requirements, the decision rule, its boundary, what to update, and how to verify the finished work. Keep the reference solution and evaluator feedback with the operator. Record the evidence IDs and causal test in the lesson record, then run `freeze RUN SKILL LESSON`.
+Write a short, self-contained `SKILL.md`. Inline any procedure a learner will need. Describe the move with invocation cues, source or tool requirements, the decision rule, its boundary, what to update, and how to verify the finished work. Name the checks that would demonstrate this particular move. Compare with a generic recheck under equal effort if extra attention could explain the original result. Keep the reference solution and evaluator feedback with the operator. Record the evidence IDs and causal test in the lesson record, then run `freeze RUN SKILL LESSON`.
 
 ## 3. Replay the frozen candidate
 

@@ -39,15 +39,18 @@ class RetryTest(unittest.TestCase):
                 "KW_DISTILL_TEST_MARKER": str(root / "invoked"),
             }
 
-            def call(*arguments):
-                return json.loads(subprocess.check_output(
+            def call(*arguments, expected_exit=0):
+                result = subprocess.run(
                     [sys.executable, str(RUNNER), *map(str, arguments)], env=environment,
-                ))
+                    text=True, capture_output=True,
+                )
+                self.assertEqual(result.returncode, expected_exit, result.stderr)
+                return json.loads(result.stdout)
 
             call("prepare", run, EXAMPLE / "commission.json")
             revision = call("freeze", run, EXAMPLE / "candidate.md", EXAMPLE / "lesson.json")["revision"]
             arguments = ("run-codex", run, revision, "friday-release", "baseline")
-            self.assertEqual(call(*arguments, "--timeout", 1)["status"], "failed")
+            self.assertEqual(call(*arguments, "--timeout", 1, expected_exit=2)["status"], "failed")
             completed = call(*arguments, "--timeout", 5)
             self.assertEqual(completed["status"], "complete")
             self.assertEqual(call(*arguments, "--timeout", 5), completed)

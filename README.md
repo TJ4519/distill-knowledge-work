@@ -4,11 +4,13 @@ Turn a successful agent run into a reusable skill for research, analysis, writin
 
 ## A right calculation can still produce a wrong instruction
 
-In the worked example, an approved correction reduced Birch’s eligible inspections from 96 to 90. A Terra agent kept the 69 completed inspections, ignored an attractive 84% headline that included training, and correctly calculated 21 outstanding. Its first brief still told the director to increase staffing in the headline while the body said the opposite. A recheck corrected the instruction and updated the dashboard.
+In the worked example, an approved correction reduced Birch’s eligible inspections from 96 to 90. A Terra agent kept the 69 completed inspections, ignored an attractive 84% headline that included training, and correctly calculated 21 outstanding. Its first brief still told the director to increase staffing in the headline while the body said the opposite. A recheck corrected the instruction and supplied the figures for the dashboard.
 
 The [candidate skill](examples/friday/candidate.md) teaches a specific move. When a partial correction changes a material premise, recompute the dependent decisions and reconcile every instruction a reader might act on. The runner tests that move on the original task and on unfamiliar cases where applying a correction, exercising restraint, and withholding an unsupported decision are all observable.
 
 Sixteen fresh Terra attempts across two comparisons met every frozen check, including the baseline attempts. The gate abstained on added benefit. The [worked example](examples/friday/README.md) includes the actual artifacts and blinded assessments.
+
+In a separate cold-start exercise, a fresh Terra agent found the operator among five installed methods and used it to distill an unseen archive handoff. Another agent doing an ordinary handoff left it unopened. The resulting candidate, generic recheck, and baseline all met the checks on the new transfer task. [Discovery and cold-start results](examples/elm-quay/README.md)
 
 ## Install and use
 

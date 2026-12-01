@@ -12,11 +12,11 @@ import sys
 import tempfile
 from datetime import date, timedelta
 from pathlib import Path
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from protocol import (
-    ARMS, StudyError, assessment, dispatch, freeze, identity, json_bytes, load_review,
-    load_revision, prepare, read_json, record_decision, record_trial, require_retry, review, trial_path, verdict,
+    ARMS, StudyError, assessment, claim_exposure, dispatch, freeze, identity, json_bytes, load_review,
+    load_revision, prepare, read_json, record_decision, record_trial, reserve_launch, review, trial_path, verdict,
 )
 
 
@@ -30,11 +30,13 @@ def run_codex(run, packet, timeout):
             if existing["packet"] != identity(packet):
                 raise StudyError("Recorded trial does not match this packet")
             return {"trial": identity(existing), "status": existing["receipt"]["status"]}
-        require_retry(destination)
-        return invoke_codex(run, packet, timeout)
+        claim_exposure(run, packet)
+        launch = str(uuid4())
+        reserve_launch(run, packet, launch)
+        return invoke_codex(run, packet, timeout, launch)
 
 
-def invoke_codex(run, packet, timeout):
+def invoke_codex(run, packet, timeout, launch):
     command = [
         "codex", "-a", "never", "exec", "--ignore-user-config", "--ignore-rules",
         "--skip-git-repo-check", "--sandbox", "read-only", "--json",
@@ -48,9 +50,11 @@ def invoke_codex(run, packet, timeout):
             )
         except subprocess.TimeoutExpired as error:
             stdout = error.stdout or b""
-            return capture_codex(run, packet, stdout.decode(errors="replace"), "Codex timed out")
-    failure = None if process.returncode == 0 else f"Codex exited with status {process.returncode}"
-    return capture_codex(run, packet, process.stdout, failure)
+            return capture_codex(run, packet, stdout.decode(errors="replace"), "Codex timed out", launch)
+        except (KeyboardInterrupt, OSError) as error:
+            return capture_codex(run, packet, "", str(error) or "Codex interrupted", launch)
+    failure = None if process.returncode == 0 else f"Codex exited with status {process.returncode}: {process.stderr.strip()[-1500:]}"
+    return capture_codex(run, packet, process.stdout, failure, launch)
 
 
 def observed_model(session):
@@ -68,8 +72,11 @@ def observed_model(session):
         for rollout in day.glob(f"rollout-*-{session}.jsonl"):
             with rollout.open(encoding="utf-8") as stream:
                 for line in stream:
-                    if '"type":"turn_context"' in line:
-                        model = json.loads(line).get("payload", {}).get("model")
+                    if '"turn_context"' in line:
+                        event = json.loads(line)
+                        if event.get("type") != "turn_context":
+                            continue
+                        model = event.get("payload", {}).get("model")
                         if isinstance(model, str) and model:
                             models.add(model)
     if len(models) > 1:
@@ -77,7 +84,7 @@ def observed_model(session):
     return next(iter(models), None)
 
 
-def capture_codex(run, packet, stdout, failure):
+def capture_codex(run, packet, stdout, failure, launch):
     events = []
     session = None
     artifact = ""
@@ -104,13 +111,17 @@ def capture_codex(run, packet, stdout, failure):
                 failure = event.get("error", {}).get("message") or failure or "Turn failed"
     if not completed or not artifact.strip():
         failure = failure or "Codex did not complete with a final artifact"
-    model = observed_model(session)
+    try:
+        model = observed_model(session)
+    except (OSError, ValueError) as error:
+        model = None
+        failure = failure or f"Could not verify native session metadata: {error}"
     if model is not None and model != packet["model"]:
         failure = f"Codex used {model} instead of the frozen learner model"
     receipt = {
         "packet": identity(packet), "model": packet["model"],
         "binding": "observed" if model == packet["model"] else "configured",
-        "host": "codex-exec", "session": session or f"failed-{identity(packet)}",
+        "host": "codex-exec", "session": session or f"failed-{launch}", "launch": launch,
         "status": "failed" if failure else "complete",
         "delivery": "skill-supplied" if packet["arm"] == "skill" else "baseline-only",
     }
@@ -140,6 +151,7 @@ def parser():
         command = operations.add_parser(operation, help=help_text)
         if operation == "jev":
             command.add_argument("window", type=Path)
+            command.add_argument("--run", type=Path, help="Study containing the observed events")
             command.add_argument("--model", default="jev-1.14.0")
             command.add_argument("--live", action="store_true")
             continue
@@ -176,7 +188,8 @@ def execute(args):
     if op == "jev":
         from jev import triage
 
-        return triage(read_json(args.window), args.model, args.live)
+        reference = read_json(args.run / "study.json")["reference"] if args.run else None
+        return triage(read_json(args.window), args.model, args.live, reference)
     run = args.run
     if op == "prepare":
         return prepare(run, args.file)
@@ -198,6 +211,7 @@ def execute(args):
         return record_decision(run, revision, args.review_id, args.decision, args.note)
     packet = dispatch(run, revision, args.case, args.arm, args.attempt)
     if op == "packet":
+        claim_exposure(run, packet)
         return {"packet": identity(packet), **packet}
     if op == "record":
         artifact = args.artifact.read_text(encoding="utf-8") if args.artifact else ""
@@ -212,6 +226,8 @@ def main():
     try:
         result = execute(args)
         sys.stdout.buffer.write(result.encode() if isinstance(result, str) else json_bytes(result))
+        if args.operation == "run-codex" and result["status"] == "failed":
+            return 2
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         print(f"distill: {error}", file=sys.stderr)
         return 1

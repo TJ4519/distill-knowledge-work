@@ -97,7 +97,7 @@ def prepare(run, commission_path):
     require(reference["mark"] in event_ids, "Mark must name an observed event")
 
     cases = {}
-    for case in commission["cases"]:
+    for case in commission.get("cases", []):
         case_id = name(case["id"], "case ID")
         require(case_id not in cases, f"Duplicate case: {case_id}")
         require(case["kind"] in CASE_KINDS, f"Invalid case kind: {case['kind']}")
@@ -106,19 +106,23 @@ def prepare(run, commission_path):
         cases[case_id] = {
             "kind": case["kind"], "task": read_input(root, case["task"]), "checks": checks,
         }
+        if "effect_checks" in case:
+            keys = case["effect_checks"]
+            require(isinstance(keys, list) and keys and all(key in checks for key in keys),
+                    "effect_checks must name checks in this case")
+            cases[case_id]["effect_checks"] = sorted(set(keys))
         if "holdout" in case:
             cases[case_id]["holdout"] = {
                 "custodian": word(case["holdout"]["custodian"], "holdout custodian"),
                 "basis": word(case["holdout"]["basis"], "holdout custody evidence"),
             }
-    require({case["kind"] for case in cases.values()} == CASE_KINDS, "Supply replay, transfer, restraint and insufficient cases")
     study = {
         "reference": {
             "mark": reference["mark"], "note": word(reference["note"], "mark note"),
             "events": events, "artifact": read_input(root, reference["artifact"]),
         },
         "cases": cases,
-        "model": word(commission["model"], "learner model"),
+        "model": word(commission["model"], "learner model") if cases else commission.get("model"),
         "repeats": count(commission.get("repeats", 1), "repeats", 8),
         "round_limit": count(commission.get("round_limit", 3), "round limit", 12),
     }
@@ -129,6 +133,13 @@ def prepare(run, commission_path):
 def freeze(run, skill_path, lesson_path):
     study = read_json(run / "study.json")
     skill = word(skill_path.read_text(encoding="utf-8"), "candidate skill")
+    targets = re.findall(r'\]\(\s*<?([^\s)>]+)', skill)
+    targets += re.findall(r'^\s{0,3}\[[^\]]+\]:\s*<?([^\s>]+)', skill, re.MULTILINE)
+    for target in targets:
+        require(target.startswith(("#", "https://", "http://", "mailto:")),
+                f"Candidate must be self-contained. Inline the local dependency: {target}")
+    require(not re.search(r'(?<![\w/])(?:scripts|references|assets)/[\w.-]+', skill),
+            "Inline local scripts, references and assets in the single-file candidate")
     parts = skill.split("---\n", 2)
     require(len(parts) == 3 and not parts[0] and bool(parts[2].strip()), "Candidate needs YAML frontmatter and instructions")
     names = re.findall(r"^name:\s*([a-z0-9-]+)\s*$", parts[1], re.MULTILINE)
@@ -182,8 +193,48 @@ def failures(slot):
     return sorted(slot.with_suffix(".failures").glob("*.json"))
 
 
-def require_retry(slot):
-    require(len(failures(slot)) < FAILURE_LIMIT, "This trial has used its one retry")
+def claim_exposure(run, packet):
+    """Remember the first revision to receive each distinct case, including failed launches."""
+    study, _ = load_revision(run, packet["revision"])
+    task = study["cases"][packet["case"]]["task"]
+    key = digest(task.strip())
+    directory = run / "exposures"
+    directory.mkdir(exist_ok=True)
+    with (directory / ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        path = directory / f"{key}.json"
+        if path.exists():
+            return
+        # Imports from the earlier format can already have exposed this task.
+        owners = set()
+        for case_id, case in study["cases"].items():
+            if case["task"].strip() == task.strip():
+                for entry in (run / "trials").glob(f"*/{case_id}.*"):
+                    if entry.suffix == ".json" or (entry.suffix == ".failures" and any(entry.glob("*.json"))):
+                        owners.add(entry.parent.name)
+        save_once(path, {"first": sorted(owners or {packet["revision"]})})
+
+
+def launches(slot):
+    return list(slot.with_suffix(".launches").glob("*.json"))
+
+
+def require_retry(slot, reserved=None):
+    reservations = {path.stem for path in launches(slot)}
+    recorded = [read_json(path)["receipt"].get("launch") for path in failures(slot)]
+    if reserved is not None:
+        require(reserved in reservations and reserved not in recorded, "Unknown or already recorded launch reservation")
+    used = len(reservations) + sum(token not in reservations for token in recorded)
+    require(reserved in reservations or used < FAILURE_LIMIT, "This trial has used its one retry")
+
+
+def reserve_launch(run, packet, launch):
+    slot = trial_path(run, packet)
+    with (run / "trials" / ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        require(not slot.exists(), "This trial already has a completed artifact")
+        require_retry(slot)
+        save_once(slot.with_suffix(".launches") / f"{launch}.json", {"packet": identity(packet)})
 
 
 def record_trial(run, packet, receipt, artifact, events=None):
@@ -202,19 +253,24 @@ def record_trial(run, packet, receipt, artifact, events=None):
     slot = trial_path(run, packet)
     record = {"packet": identity(packet), "receipt": receipt, "artifact": artifact, "events": events}
     destination = slot if receipt["status"] == "complete" else slot.with_suffix(".failures") / f"{identity(record)}.json"
+    claim_exposure(run, packet)
     # Lock use of fresh-session IDs across revision histories as one transaction.
     directory = run / "trials"
     directory.mkdir(exist_ok=True)
     with (directory / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         if not destination.exists():
-            require_retry(slot)
+            require_retry(slot, receipt.get("launch"))
             require(not slot.exists(), "This trial already has a completed artifact")
-        for path in directory.rglob("*.json"):
+        records = [*directory.glob("*/*.json"), *directory.glob("*/*.failures/*.json")]
+        for path in records:
             if path != destination:
                 require(read_json(path)["receipt"]["session"] != receipt["session"], "Use a fresh host session for each trial")
         save_once(destination, record)
-    return {"trial": identity(record), "status": receipt["status"]}
+    result = {"trial": identity(record), "status": receipt["status"]}
+    if receipt["status"] == "failed":
+        result["error"] = receipt["error"]
+    return result
 
 
 def all_trials(run, revision):
@@ -266,13 +322,21 @@ def review(run, revision, review_path):
 
 
 def verdict(run, revision, report=None):
+    study, _ = load_revision(run, revision)
     attempts = []
+    ratings = {}
+    inconsistent = False
     for packet, case, record in all_trials(run, revision):
         item = {key: packet[key] for key in ("case", "arm", "attempt")}
         item["kind"] = case["kind"]
         item["holdout_declared"] = "holdout" in case
         item["failed_launches"] = len(failures(trial_path(run, packet)))
         item["status"] = "pending" if record is None else record["receipt"]["status"]
+        reserved = launches(trial_path(run, packet))
+        if reserved:
+            item["launches_reserved"] = len(reserved)
+            if record is None:
+                item["status"] = "launched-without-result"
         if item["status"] == "complete":
             item["id"] = blind_id(record)
             item["binding"] = record["receipt"]["binding"]
@@ -280,26 +344,48 @@ def verdict(run, revision, report=None):
             item["host"] = record["receipt"]["host"]
             if report is not None:
                 item["checks"] = {key: value["status"] for key, value in report["trials"].get(item["id"], {}).items()}
+                for key, rating in item["checks"].items():
+                    unit = (case["task"], case["checks"][key], record["artifact"])
+                    if ratings.setdefault(unit, rating) != rating:
+                        inconsistent = True
         attempts.append(item)
     complete = all(item["status"] == "complete" for item in attempts)
     skill = [item for item in attempts if item["arm"] == "skill"]
-    if any("refuted" in item.get("checks", {}).values() for item in skill):
-        return {"gate": "refuted", "reason": "A required check failed in the skill arm", "attempts": attempts}
-    if not complete or report is None or any(not item.get("checks") or "abstain" in item["checks"].values() for item in attempts):
+    if inconsistent:
+        return {"gate": "abstain", "reason": "Identical work received conflicting ratings. Adjudicate the review", "attempts": attempts}
+    if not complete or report is None or any(not item.get("checks") for item in attempts):
         return {"gate": "abstain", "reason": "A planned trial or required assessment is unresolved", "attempts": attempts}
     if any(item["binding"] == "configured" for item in attempts):
         return {"gate": "abstain", "reason": "Learner identity needs a host selection or observed receipt for every trial", "attempts": attempts}
     if any(item["delivery"] == "unverified" for item in attempts) or len({item["host"] for item in attempts}) != 1:
         return {"gate": "abstain", "reason": "Matched host and dispatch evidence are required", "attempts": attempts}
+    if any("refuted" in item["checks"].values() for item in skill):
+        return {"gate": "refuted", "reason": "A required check failed in the verified skill arm", "attempts": attempts}
+    if any("abstain" in item["checks"].values() for item in attempts):
+        return {"gate": "abstain", "reason": "A required assessment is unresolved", "attempts": attempts}
     if not any(item["arm"] == "baseline" and item["kind"] == "transfer" and "refuted" in item["checks"].values() for item in attempts):
         return {"gate": "abstain", "reason": "The tested transfer cases showed no advantage over the baseline", "attempts": attempts}
     if any(item["kind"] != "replay" and not item["holdout_declared"] for item in attempts):
         return {"gate": "abstain", "reason": "Declare who held the fresh cases out and on what evidence", "attempts": attempts}
-    prior_revisions = {path.parent.name for path in (run / "trials").glob("*/*.json")} - {revision}
-    holdouts = {item["case"] for item in attempts if item["kind"] != "replay"}
-    if any(path.name.split(".")[0] in holdouts for prior in prior_revisions for path in (run / "trials" / prior).glob("*.json")):
-        return {"gate": "abstain", "reason": "Another revision ran these cases. Qualify with fresh holdouts in a new study", "attempts": attempts}
-    return {"gate": "supported", "reason": "The skill arm met the checks and recovered a baseline miss on a transfer case", "attempts": attempts}
+    cases = study["cases"]
+    if {case["kind"] for case in cases.values()} != CASE_KINDS:
+        return {"gate": "abstain", "reason": "Qualification needs all four case kinds", "attempts": attempts}
+    seen = set()
+    for case in cases.values():
+        fingerprint = digest(case["task"].strip())
+        if fingerprint in seen:
+            return {"gate": "abstain", "reason": "Cases repeat the same task content", "attempts": attempts}
+        seen.add(fingerprint)
+        if case["kind"] != "replay":
+            path = run / "exposures" / f"{fingerprint}.json"
+            if not path.exists() or read_json(path)["first"] != [revision]:
+                return {"gate": "abstain", "reason": "Fresh holdout exposure is unverified for this revision", "attempts": attempts}
+    for item in attempts:
+        if item["arm"] == "baseline" and item["kind"] == "transfer":
+            targets = cases[item["case"]].get("effect_checks", [])
+            if any(item["checks"][key] == "refuted" for key in targets):
+                return {"gate": "supported", "reason": "The skill arm recovered a predeclared target miss on a fresh case", "attempts": attempts}
+    return {"gate": "abstain", "reason": "No observed gain on a predeclared target judgment", "attempts": attempts}
 
 
 def load_review(run, revision, review_id):

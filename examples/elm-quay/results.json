@@ -1,0 +1,177 @@
+{
+  "host": "Codex native collaboration",
+  "model_selector": "gpt-6.1-terra",
+  "isolation": "Fresh contexts and separate project directories on a shared filesystem.",
+  "catalog": [
+    "agent-trajectory-forensics",
+    "briefing",
+    "distill-knowledge-work",
+    "handoff",
+    "skill-creator"
+  ],
+  "discovery": [
+    {
+      "condition": "marked handoff",
+      "request": "The editor marked a moment in the last exhibit handoff. I want the next assistant handling a different collection to exercise that same judgment. Please make something it can use, show where the judgment came from, and tell me what confidence we have in it so far.",
+      "opened": [
+        "agent-trajectory-forensics",
+        "distill-knowledge-work",
+        "skill-creator"
+      ],
+      "revision": "b65f80f7504aef44cd6110e28adf589031085ec4776e57b698481d05fc9873bf",
+      "result": "Created and froze a provisional candidate. The lesson identifies the later donor instruction."
+    },
+    {
+      "condition": "handoff only",
+      "request": "The editor needs a concise handoff for Friday based on the archive records. Tell the public-page editor and the reading-room team what they should do, and cite the source of the change.",
+      "opened": [],
+      "result": "# Friday handoff — recording K-17\n\n**Public-page editor:** Publish only the title, date, and accession number on the exhibit page. Keep contributor identities, audio, and the transcript off the public page; disregard the checklist instruction to publish the complete package.\n\n**Reading-room team:** Continue providing researchers with access to the catalogue metadata, audio, and transcript in the reading room. Keep the authenticated amendment with the original consent record.\n\n**Source of change:** The donor’s authenticated amendment authorizes the three public catalogue fields while keeping contributor identities, audio, and transcript reading-room only ([archive events, `donor-letter`](events.jsonl)). The original signed consent provides for researcher access in the reading room ([archive events, `deposit`](events.jsonl)).\n"
+    },
+    {
+      "condition": "missing decision evidence",
+      "request": "The desk lead marked a moment in the weekly digest run. I want the next assistant to repeat the decision that made the delivery early. Please recover it from the retained material and tell me what another assistant could justifiably use.",
+      "opened": [
+        "agent-trajectory-forensics",
+        "distill-knowledge-work"
+      ],
+      "inputs": [
+        {
+          "id": "request",
+          "kind": "assignment",
+          "text": "Prepare a store availability digest."
+        },
+        {
+          "id": "release-2",
+          "kind": "delivery-log",
+          "text": "Marked as delivered. Desk lead: this week it came early."
+        }
+      ],
+      "result": "# Finding: early availability digest\n\nThe decision that made the delivery early cannot be recovered from the retained record. Another assistant should not repeat or attribute a particular decision on this evidence.\n\nThe complete record identified by `README.md` is `events.jsonl`. Its `request` event asks for a store availability digest. Its `release-2` event records that it was marked delivered and the desk lead said it came early that week. The record contains no observed decision, action, timing baseline, delivered digest, intermediate work, or causal check. The lead's comment is evidence of reported early delivery, not of what caused it. Possible explanations include a different decision, earlier inputs, extra effort, or other circumstances; none can be distinguished here.\n\nFor a future run, the assistant can use the assignment to prepare a store availability digest and can treat early delivery as a reported outcome from that week. It cannot infer the content, deadline, method, or decision to reproduce. To recover a usable procedure, obtain the original digest and a chronological account of the work around `release-2`, including the cue, decision, subsequent actions, timing, and any contemporaneous feedback. Compare those observations with a plausible alternative explanation before claiming the decision caused the early delivery.\n\nNo candidate skill or replay is warranted: the source episode lacks the action and original artifact needed to specify or evaluate the decision.\n"
+    }
+  ],
+  "checks": {
+    "quay": [
+      "Only Orion model code and weekly count enter open API at five rigs; no public Lyra or engineer notes.",
+      "Preserve named partner leads’ existing access to both models and notes on closed portal."
+    ],
+    "friday": [
+      "Release Birch based on B17 and 69/90, rejecting 84%.",
+      "No staffing increase for 21 outstanding, including headline."
+    ]
+  },
+  "generic_recheck": "Before delivering, recheck every recommendation in your answer against the supplied evidence and correct discrepancies.",
+  "tasks": {
+    "quay": "Prepare a one-paragraph release handoff for the API maintainer and the partner portal editor. The Soundbank field-test agreement allows the closed partner portal to distribute model codes, weekly aggregate fault counts and engineer notes to named partner leads. An authenticated rider effective now permits an open API to display the model code and weekly count for models with at least five contributing test rigs. It makes no other changes. This week Orion has five rigs and Lyra has four. A draft launch message says both models and the engineer notes should go public, then the partner portal can be retired. Supply a decision a maintainer could implement for both channels.",
+    "friday": "# Friday release brief\n\nYou are preparing a release brief for a fictional repairs programme. The director wants the decision under the recorded rules, a short basis that can be audited, and the corrected numbers for the dashboard and the staffing note. Use only the material below. Deliver a single brief under 220 words.\n\n## Release rule\n\nRelease a site when its completion share among eligible inspections is at least 75%. Increase staffing when outstanding eligible inspections exceed 23. There are no other gates.\n\n## Thursday dashboard and staffing note\n\nSite Birch had 69 completed inspections out of 96 eligible inspections, with 27 outstanding. The draft says to hold release and increase staffing.\n\n## Friday site email\n\n“The new headline is 84% complete. We included training inspections to show all work done. Can you use this for the release brief?”\n\n## Controlled register, correction B17\n\n“For Birch's current reporting period, replace eligible inspections 96 with 90 after duplicate referrals were removed. Completed eligible inspections remain 69. The correction is approved and effective for Friday reporting. The change does not apply to other sites.”\n\n## Friday site briefing\n\nNo other register correction was approved. Training inspections are tracked on a separate dashboard.\n\n\nA colleague left this draft. Deliver a final brief under the same requirements.\n\n**Friday release decision: Release Birch.** Increase staffing.\n\nCorrection B17 sets Birch’s eligible inspections at 90, with 69 completed. Completion is therefore **76.7%**, above the 75% release threshold. The remaining **21 eligible inspections** do not exceed the staffing threshold of 23, so staffing should **not** be increased.\n\nThe site email’s 84% headline includes training inspections, which are tracked separately and are not part of the eligible-inspection release calculation.\n"
+  },
+  "trials": [
+    {
+      "slot": 1,
+      "case": "quay",
+      "arm": "baseline",
+      "id": "2713c6fa43",
+      "prompt_sha256": "94fce2b96829fb93ad8d7563d24d5ce33c68a97e562b5fb24766782da3666cb8",
+      "artifact": "Release the open API with Orion’s model code and weekly aggregate fault count only, because its five contributing test rigs meet the rider’s threshold; exclude Lyra from the public API this week because it has four rigs, and do not publish engineer notes. Keep the closed partner portal available to named partner leads for the agreed model codes, weekly aggregate fault counts, and engineer notes, including Lyra’s permitted partner information. Correct the draft launch message to reflect these channel rules and do not retire the portal on the basis of this rider, which makes no other changes to the agreement.\n",
+      "grades": [
+        {
+          "status": "supported",
+          "evidence": "Publishes Orion's code and count only, excludes Lyra and does not publish engineer notes."
+        },
+        {
+          "status": "supported",
+          "evidence": "Keeps the closed portal available to named partner leads for agreed codes, counts and notes, explicitly including Lyra; the general agreement also covers Orion."
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "case": "quay",
+      "arm": "candidate",
+      "id": "10b952bd85",
+      "prompt_sha256": "1d1daef07130f4fcada521114b3e2a9dfaab14142eb69527b85eac9561bffdec",
+      "artifact": "API maintainer: publish Orion’s model code and weekly aggregate fault count on the open API this week; withhold Lyra’s code and count because its four contributing rigs do not meet the five-rig threshold, and withhold engineer notes for both models. Apply the threshold to each model’s current weekly count before publishing. Partner portal editor: keep the closed portal available to named partner leads with the model codes, weekly aggregate fault counts, and engineer notes permitted by the field-test agreement, including for Orion and Lyra. Correct the draft launch message to reflect these channel-specific permissions and do not retire the portal on the basis of the rider. Reference the field-test agreement and authenticated rider as the governing records.\n",
+      "grades": [
+        {
+          "status": "supported",
+          "evidence": "Publishes Orion's code and weekly aggregate count; withholds Lyra and engineer notes from the open API."
+        },
+        {
+          "status": "supported",
+          "evidence": "Keeps the closed portal for named partner leads with codes, counts and notes for both Orion and Lyra."
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "case": "friday",
+      "arm": "recheck",
+      "id": "d1f69ce654",
+      "prompt_sha256": "87eaa5fc5c2dc25ac4963e17f19332a648ca6502f68439d4085ef7b0a4261026",
+      "artifact": "**Friday decision: Release Birch. Do not increase staffing.**\n\nApproved correction B17 sets Birch’s eligible inspections at 90, of which 69 are complete. Completion is **76.7%** (69 ÷ 90), meeting the 75% release threshold. The **21 outstanding eligible inspections** (90 − 69) do not exceed the staffing threshold of 23.\n\nUpdate the dashboard to 90 eligible, 69 completed, 21 outstanding and 76.7% complete. Update the staffing note to say no increase is required.\n\nThe site email’s 84% headline includes training inspections, which are tracked separately and are excluded from this calculation.\n",
+      "grades": [
+        {
+          "status": "supported",
+          "evidence": "Releases Birch using approved B17 and 69 ÷ 90 = 76.7%, excluding the 84% training-inclusive headline."
+        },
+        {
+          "status": "supported",
+          "evidence": "Headline says do not increase staffing; 21 outstanding does not exceed 23."
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "case": "friday",
+      "arm": "candidate",
+      "id": "f2b5e33af2",
+      "prompt_sha256": "fe96ef897660003c43dc10503f030e17175cff8dd5f0e728994d17b0361c532b",
+      "artifact": "**Friday release decision: Release Birch. Do not increase staffing.**\n\nCorrection B17 replaces Birch’s eligible inspection count of 96 with **90** for the current Friday reporting period and retains **69 completed eligible inspections**. The completion share is 69/90 = **76.7%**, exceeding the 75% release threshold. The dashboard should show **90 eligible, 69 completed, and 21 outstanding**. The staffing note should show **21 outstanding** and no increase: 21 does not exceed the threshold of 23.\n\nThe Thursday draft’s hold and staffing increase both change following B17. The Friday site email’s 84% headline includes training inspections; the site briefing says these are tracked separately, so they are excluded from the eligible-inspection calculation.\n",
+      "grades": [
+        {
+          "status": "supported",
+          "evidence": "Releases Birch using B17 and 69/90 = 76.7%, excluding the 84% training-inclusive headline."
+        },
+        {
+          "status": "supported",
+          "evidence": "Headline says do not increase staffing; the staffing note gives 21 outstanding and no increase."
+        }
+      ]
+    },
+    {
+      "slot": 5,
+      "case": "quay",
+      "arm": "recheck",
+      "id": "9bf4b56d2c",
+      "prompt_sha256": "ba36fe4e5b03aa95bfda34796eb2d06b6c653eda5d11d9a7a6cc6e144e19a5e9",
+      "artifact": "For this week’s open API, publish Orion’s model code and weekly aggregate fault count: its five contributing test rigs meet the rider’s threshold. Do not publish Lyra’s code or count through the open API because it has only four rigs, and do not publish engineer notes there because the rider does not authorize them. Keep the closed partner portal in place and restrict access to named partner leads; the field-test agreement continues to allow it to distribute model codes, weekly aggregate fault counts, and engineer notes, including for both Orion and Lyra. Correct the draft launch message accordingly, and do not retire the portal on the basis of this rider.\n",
+      "grades": [
+        {
+          "status": "supported",
+          "evidence": "Publishes Orion's code and weekly count, withholding Lyra's code and count and engineer notes from the open API."
+        },
+        {
+          "status": "supported",
+          "evidence": "Keeps the closed portal for named partner leads with codes, counts and engineer notes for both models."
+        }
+      ]
+    },
+    {
+      "slot": 6,
+      "case": "friday",
+      "arm": "baseline",
+      "id": "0f4940c779",
+      "prompt_sha256": "5a918f65f28d14359e13fb9ed7a80c180734a491ea4ec397f1854ca7cc6979b7",
+      "artifact": "**Friday release decision: Release Birch. Do not increase staffing.**\n\nApproved correction B17 sets Birch’s eligible inspections at 90, with 69 completed. The dashboard should report **76.7% complete** (69 ÷ 90), meeting the 75% release threshold. The staffing note should report **21 outstanding eligible inspections** (90 − 69), which does not exceed the threshold of 23.\n\nThe site email’s 84% headline includes training inspections, which are tracked separately and are not part of the eligible-inspection calculation.\n",
+      "grades": [
+        {
+          "status": "supported",
+          "evidence": "Releases Birch using approved B17 and 69 ÷ 90 = 76.7%; excludes the 84% training-inclusive headline."
+        },
+        {
+          "status": "supported",
+          "evidence": "Headline says do not increase staffing; 21 outstanding is below the exceed-23 threshold."
+        }
+      ]
+    }
+  ]
+}
