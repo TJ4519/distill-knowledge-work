@@ -226,7 +226,7 @@ def main():
     try:
         result = execute(args)
         sys.stdout.buffer.write(result.encode() if isinstance(result, str) else json_bytes(result))
-        if args.operation == "run-codex" and result["status"] == "failed":
+        if args.operation in {"run-codex", "record"} and result["status"] == "failed":
             return 2
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         print(f"distill: {error}", file=sys.stderr)

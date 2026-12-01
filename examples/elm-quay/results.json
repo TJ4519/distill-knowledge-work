@@ -19,13 +19,27 @@
         "skill-creator"
       ],
       "revision": "b65f80f7504aef44cd6110e28adf589031085ec4776e57b698481d05fc9873bf",
-      "result": "Created and froze a provisional candidate. The lesson identifies the later donor instruction."
+      "result": "Created and froze a provisional candidate. The lesson identifies the later donor instruction.",
+      "observed_atime_ns": {
+        "agent-trajectory-forensics": 1796159318251597703,
+        "briefing": 1000000000000000000,
+        "distill-knowledge-work": 1796159318251539203,
+        "handoff": 1000000000000000000,
+        "skill-creator": 1796159318251576328
+      }
     },
     {
       "condition": "handoff only",
       "request": "The editor needs a concise handoff for Friday based on the archive records. Tell the public-page editor and the reading-room team what they should do, and cite the source of the change.",
       "opened": [],
-      "result": "# Friday handoff — recording K-17\n\n**Public-page editor:** Publish only the title, date, and accession number on the exhibit page. Keep contributor identities, audio, and the transcript off the public page; disregard the checklist instruction to publish the complete package.\n\n**Reading-room team:** Continue providing researchers with access to the catalogue metadata, audio, and transcript in the reading room. Keep the authenticated amendment with the original consent record.\n\n**Source of change:** The donor’s authenticated amendment authorizes the three public catalogue fields while keeping contributor identities, audio, and transcript reading-room only ([archive events, `donor-letter`](events.jsonl)). The original signed consent provides for researcher access in the reading room ([archive events, `deposit`](events.jsonl)).\n"
+      "result": "# Friday handoff — recording K-17\n\n**Public-page editor:** Publish only the title, date, and accession number on the exhibit page. Keep contributor identities, audio, and the transcript off the public page; disregard the checklist instruction to publish the complete package.\n\n**Reading-room team:** Continue providing researchers with access to the catalogue metadata, audio, and transcript in the reading room. Keep the authenticated amendment with the original consent record.\n\n**Source of change:** The donor’s authenticated amendment authorizes the three public catalogue fields while keeping contributor identities, audio, and transcript reading-room only ([archive events, `donor-letter`](events.jsonl)). The original signed consent provides for researcher access in the reading room ([archive events, `deposit`](events.jsonl)).\n",
+      "observed_atime_ns": {
+        "agent-trajectory-forensics": 1000000000000000000,
+        "briefing": 1000000000000000000,
+        "distill-knowledge-work": 1000000000000000000,
+        "handoff": 1000000000000000000,
+        "skill-creator": 1000000000000000000
+      }
     },
     {
       "condition": "missing decision evidence",
@@ -46,7 +60,14 @@
           "text": "Marked as delivered. Desk lead: this week it came early."
         }
       ],
-      "result": "# Finding: early availability digest\n\nThe decision that made the delivery early cannot be recovered from the retained record. Another assistant should not repeat or attribute a particular decision on this evidence.\n\nThe complete record identified by `README.md` is `events.jsonl`. Its `request` event asks for a store availability digest. Its `release-2` event records that it was marked delivered and the desk lead said it came early that week. The record contains no observed decision, action, timing baseline, delivered digest, intermediate work, or causal check. The lead's comment is evidence of reported early delivery, not of what caused it. Possible explanations include a different decision, earlier inputs, extra effort, or other circumstances; none can be distinguished here.\n\nFor a future run, the assistant can use the assignment to prepare a store availability digest and can treat early delivery as a reported outcome from that week. It cannot infer the content, deadline, method, or decision to reproduce. To recover a usable procedure, obtain the original digest and a chronological account of the work around `release-2`, including the cue, decision, subsequent actions, timing, and any contemporaneous feedback. Compare those observations with a plausible alternative explanation before claiming the decision caused the early delivery.\n\nNo candidate skill or replay is warranted: the source episode lacks the action and original artifact needed to specify or evaluate the decision.\n"
+      "result": "# Finding: early availability digest\n\nThe decision that made the delivery early cannot be recovered from the retained record. Another assistant should not repeat or attribute a particular decision on this evidence.\n\nThe complete record identified by `README.md` is `events.jsonl`. Its `request` event asks for a store availability digest. Its `release-2` event records that it was marked delivered and the desk lead said it came early that week. The record contains no observed decision, action, timing baseline, delivered digest, intermediate work, or causal check. The lead's comment is evidence of reported early delivery, not of what caused it. Possible explanations include a different decision, earlier inputs, extra effort, or other circumstances; none can be distinguished here.\n\nFor a future run, the assistant can use the assignment to prepare a store availability digest and can treat early delivery as a reported outcome from that week. It cannot infer the content, deadline, method, or decision to reproduce. To recover a usable procedure, obtain the original digest and a chronological account of the work around `release-2`, including the cue, decision, subsequent actions, timing, and any contemporaneous feedback. Compare those observations with a plausible alternative explanation before claiming the decision caused the early delivery.\n\nNo candidate skill or replay is warranted: the source episode lacks the action and original artifact needed to specify or evaluate the decision.\n",
+      "observed_atime_ns": {
+        "agent-trajectory-forensics": 1796159640016206278,
+        "briefing": 1000000000000000000,
+        "distill-knowledge-work": 1796159640016104944,
+        "handoff": 1000000000000000000,
+        "skill-creator": 1000000000000000000
+      }
     }
   ],
   "checks": {
@@ -173,5 +194,11 @@
         }
       ]
     }
-  ]
+  ],
+  "discovery_measurement": {
+    "signal": "SKILL.md access time, measured relative to the pre-dispatch value",
+    "initial_atime_ns": 1000000000000000000,
+    "operator_entry_sha256": "d1e764cfd460753038983e2f7d305a3623c402bd8828e10fa164572e9e4b8086",
+    "catalog_sha256": "ec4c4a2ee0fb56ee683ef06422c4a610fc77e0c21ce56c96e229646528ddb0ae"
+  }
 }

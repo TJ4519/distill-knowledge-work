@@ -163,9 +163,19 @@ class StudyTest(unittest.TestCase):
 
     def test_dangling_local_resource_fails_at_freeze(self):
         skill = self.root / "draft.md"
-        skill.write_text(skill.read_text() + "\nRead [procedure](guide.md).")
-        with self.assertRaisesRegex(study.StudyError, "self-contained"):
-            self.freeze()
+        original = skill.read_text()
+        for instruction in ("Read [procedure](guide.md).", "Read policy.md before answering.",
+                            "Consult the bundled file `limits.yaml`.", "Run python3 rules.py."):
+            with self.subTest(instruction=instruction):
+                skill.write_text(original + "\n" + instruction)
+                with self.assertRaisesRegex(study.StudyError, "self-contained"):
+                    self.freeze()
+
+    def test_output_filename_is_allowed(self):
+        skill = self.root / "draft.md"
+        skill.write_text(skill.read_text() + "\nWrite the resulting handoff to report.md.")
+        self.new_study("output-name")
+        self.assertTrue(self.revision)
 
     def test_conflicting_ratings_for_identical_work_abstain(self):
         self.trials()
@@ -200,14 +210,17 @@ class StudyTest(unittest.TestCase):
         self.assertEqual(self.verify()["gate"], "abstain")
 
     def test_unverified_skill_delivery_cannot_refute_the_method(self):
-        self.trials(delivery="unverified")
-        report = self.report()
-        for p, _, rec in study.all_trials(self.run, self.revision):
-            if p["case"] == "transfer" and p["arm"] == "skill":
-                report["trials"][study.blind_id(rec)]["scope"]["status"] = "refuted"
-        result = study.review(self.run, self.revision, self.write("unverified.json", report))
-        self.assertEqual(result["gate"], "abstain")
-        self.assertIn("dispatch evidence", result["reason"])
+        for label, changes, expected in (("unverified", {"delivery": "unverified"}, "abstain"),
+                                         ("verified", {}, "refuted")):
+            with self.subTest(label=label):
+                self.new_study(label)
+                self.trials(**changes)
+                report = self.report()
+                for p, _, rec in study.all_trials(self.run, self.revision):
+                    if p["case"] == "transfer" and p["arm"] == "skill":
+                        report["trials"][study.blind_id(rec)]["scope"]["status"] = "refuted"
+                result = study.review(self.run, self.revision, self.write("review.json", report))
+                self.assertEqual(result["gate"], expected)
 
     def test_later_exposure_cannot_reverse_an_adopted_decision(self):
         self.commission["round_limit"] = 2

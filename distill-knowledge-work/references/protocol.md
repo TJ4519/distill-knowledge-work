@@ -2,6 +2,8 @@
 
 Use a private run directory. Each candidate is a self-contained Markdown file with all necessary instructions inline. Each attempt consumes a single UTF-8 task packet and produces a text work product. Include the documents or excerpts the learner can read. A host can bind additional capabilities with the same access and constraints in both arms.
 
+At freeze time the runner checks common local link, path and file-reading instructions such as `Read policy.md`. The author should also review the instructions in the context a fresh learner will actually receive. External knowledge or tools assumed in prose require a separate check.
+
 ```bash
 DISTILL=distill-knowledge-work/scripts/distill.py
 python3 "$DISTILL" prepare runs/decision commission.json

@@ -17,6 +17,12 @@ VERDICTS = {"supported", "refuted", "abstain"}
 FAILURE_LIMIT = 2
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
+FILE_INSTRUCTION = re.compile(
+    r"\b(?:read|open|consult|load|follow|see|execute|run|refer to)\s+"
+    r"(?:(?:the|local|attached|bundled|companion|file|document|instructions in|script|python3?|bash)\s+)*"
+    r"""[`'"]?([\w./~\\-]+\.(?:md|txt|rst|pdf|csv|jsonl?|ya?ml|toml|py|sh|js|html?|xlsx?|docx?))\b""",
+    re.IGNORECASE,
+)
 
 
 class StudyError(ValueError):
@@ -140,6 +146,9 @@ def freeze(run, skill_path, lesson_path):
                 f"Candidate must be self-contained. Inline the local dependency: {target}")
     require(not re.search(r'(?<![\w/])(?:scripts|references|assets)/[\w.-]+', skill),
             "Inline local scripts, references and assets in the single-file candidate")
+    dependency = FILE_INSTRUCTION.search(skill)
+    if dependency:
+        raise StudyError(f"Candidate must be self-contained. Inline the required input: {dependency.group(1)}")
     parts = skill.split("---\n", 2)
     require(len(parts) == 3 and not parts[0] and bool(parts[2].strip()), "Candidate needs YAML frontmatter and instructions")
     names = re.findall(r"^name:\s*([a-z0-9-]+)\s*$", parts[1], re.MULTILINE)

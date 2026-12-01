@@ -65,3 +65,16 @@ class LaunchAccountingTest(unittest.TestCase):
         self.assertEqual(self.call(*self.launch).returncode, 2)
         self.assertEqual(self.call(*self.launch).returncode, 1)
         self.assertEqual(len(self.log.read_text().splitlines()), 2)
+
+    def test_external_failure_receipt_signals_failure_to_shell(self):
+        args = (self.run, self.rev, "friday-release", "baseline")
+        packet = json.loads(self.call("packet", *args).stdout)
+        receipt = self.run.parent / "failure.json"
+        receipt.write_text(json.dumps({
+            "packet": packet["packet"], "model": packet["model"], "binding": "host-selected",
+            "host": "external", "session": "first", "status": "failed", "error": "provider offline",
+        }))
+        captured = self.call("record", *args, "--receipt", receipt)
+        self.assertEqual(captured.returncode, 2)
+        self.assertEqual(json.loads(captured.stdout)["error"], "provider offline")
+        self.assertEqual(len(list((self.run / "trials").glob("*/*.failures/*.json"))), 1)
